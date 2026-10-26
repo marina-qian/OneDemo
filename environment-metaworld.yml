@@ -1,0 +1,8 @@
+# Create with: conda env create -f environment-metaworld.yml
+# Then activate onedemo-metaworld and run bash scripts/setup_metaworld.sh.
+name: onedemo-metaworld
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.20
+  - pip

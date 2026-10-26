@@ -1,0 +1,4 @@
+# Run from the repository root after installing the CUDA 12.8 PyTorch build.
+# See scripts/setup_metaworld.sh. Constraints include transitive dependencies.
+-c metaworld-constraints.txt
+-e .[metaworld,tracking]

@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/Farama-Foundation/Metaworld.git",
+  "commit": "59fc34d7768af9785e4688c3e1db671424f4a6c3",
+  "distribution_version": "3.1.1",
+  "local_patches": [],
+  "python": "3.10.20",
+  "platform": "Linux x86_64",
+  "torch": "2.7.1+cu128",
+  "torch_cuda": "12.8",
+  "note": "MetaWorld checkout was clean when recorded. Replay adaptations are in onedemo/backends/metaworld/replay.py."
+}

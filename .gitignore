@@ -1,0 +1,16 @@
+/data/*
+!/data/metaworld/
+/data/metaworld/*
+!/data/metaworld/baselines/
+/data/metaworld/baselines/*
+!/data/metaworld/baselines/modem_v2_3seeds/
+/runs/
+/swanlog/
+/slurm-*.out
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+/.venv/
+.pytest_cache/

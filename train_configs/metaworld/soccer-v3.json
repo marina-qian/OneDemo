@@ -1,0 +1,115 @@
+{
+  "reference": "../../data/metaworld/soccer-v3/reference.npz",
+  "schema_version": 1,
+  "env_name": "soccer-v3",
+  "agent": {
+    "signal": "end_effector"
+  },
+  "anchors": {
+    "object": {
+      "kind": "observation",
+      "name": "object",
+      "sample": "phase_entry"
+    },
+    "goal": {
+      "kind": "observation",
+      "name": "goal",
+      "sample": "phase_entry"
+    }
+  },
+  "phases": [
+    {
+      "name": "reach_ball",
+      "start": {
+        "type": "index",
+        "value": 0
+      },
+      "warp": {
+        "type": "anchor",
+        "anchor": "object"
+      }
+    },
+    {
+      "name": "push_to_goal",
+      "start": {
+        "type": "index",
+        "value": 24
+      },
+      "warp": {
+        "type": "anchor",
+        "anchor": "goal"
+      }
+    }
+  ],
+  "training": {
+    "train_task_set_seed": 1,
+    "num_updates": 16,
+    "episodes_per_update": 188,
+    "num_workers": 32,
+    "worker_timeout": 3600.0,
+    "eval_episodes": 50,
+    "eval_every": 1,
+    "early_stop_on_perfect_eval": false,
+    "eval_at_start": true,
+    "eval_zero_residual_baselines": true,
+    "commit_steps": 10,
+    "residual_dim": 3,
+    "residual_pos_scale": 0.01,
+    "control_mode": "mocap_target",
+    "tracking_correction_alpha": 0.0,
+    "action_smoothing_alpha": 0.0,
+    "interpolate_phase_transitions": true,
+    "transition_pos_step_size": 0.01,
+    "residual_logstd_init": -0.7,
+    "hidden_dim": 256,
+    "learning_rate": 0.0003,
+    "num_minibatches": 2,
+    "update_epochs": 4,
+    "clip_coef": 0.2,
+    "vf_coef": 0.5,
+    "ent_coef": 0.0,
+    "residual_ent_coef": 0.0,
+    "max_grad_norm": 0.5,
+    "explore_eps_start": 0.0,
+    "explore_eps_end": 0.0,
+    "explore_anneal_frac": 1.0,
+    "train_component": "alternating",
+    "alternating_warmup_seg_updates": 0,
+    "alternating_warmup_frozen_warp_rollout_mode": "mean",
+    "alternating_seg_updates": 1,
+    "alternating_seg_updates_final": -1,
+    "alternating_seg_decay_frac": 1.0,
+    "alternating_warp_updates": 1,
+    "frozen_warp_rollout_mode": "mean",
+    "anneal_lr": false,
+    "residual_explore": false,
+    "residual_explore_scale": 0.5,
+    "task_reward": false,
+    "warp_task_reward": false,
+    "goal_occupancy_reward": false,
+    "task_reward_success_weight": 2.0,
+    "train_residual_only": false,
+    "track": true,
+    "swanlab_project_name": "MetaWorldOptionPPO",
+    "swanlab_entity": null,
+    "max_control_steps": null,
+    "num_demo_ids": 0,
+    "demo_embedding_dim": 16,
+    "output_dir": "../../runs/metaworld_15tasks_option_ppo_200k_u16_least_motion"
+  },
+  "seed_schedule": {
+    "train_episode_seed_base": {
+      "offset": 0,
+      "stride": 100000
+    },
+    "eval_task_set_seed": {
+      "offset": 2,
+      "stride": 1
+    },
+    "eval_seed": {
+      "offset": 1000000,
+      "stride": 100000
+    },
+    "run_name": "metaworld_soccer_v3_disjoint_option_ppo_200k_s{seed}"
+  }
+}
