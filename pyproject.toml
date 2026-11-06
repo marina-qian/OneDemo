@@ -25,3 +25,6 @@ tracking = ["swanlab==0.7.20"]
 
 [tool.setuptools.packages.find]
 include = ["onedemo", "onedemo.*"]
+
+[tool.setuptools.package-data]
+"onedemo.backends.dexmimicgen" = ["NVIDIA_LICENSE", "ROBOMIMIC_LICENSE"]

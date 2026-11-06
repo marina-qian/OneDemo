@@ -4,6 +4,15 @@ OneDemo learns how to replay a reference demonstration using Option-PPO. The pol
 
 This release contains the complete workflow for **15 MetaWorld V3 tasks**: scripted reference collection and selection, training, checkpoint evaluation, and result aggregation. Each task uses one reference selected from 50 scripted candidates. The default experiment runs five training seeds per task, for 75 runs in total.
 
+The **nine-task DexMimicGen pipeline** is also available: bimanual replay,
+Option-PPO training and evaluation, image-dataset generation, and downstream
+BC-RNN entry points. It uses a separate simulator environment. See the
+[DexMimicGen guide](docs/DEXMIMICGEN.md) for setup, preserved reference choices,
+commands, and validation status. Its nine single-demo reference extracts and
+checkpoint provenance are in [data/dexmimicgen/references](data/dexmimicgen/references/README.md);
+the bundle follows the official dataset card's CC BY-NC-SA 4.0 terms and
+documents the different license label in the upstream GitHub README.
+
 ## Installation
 
 From the repository root, create a fresh environment and install the pinned dependencies:
@@ -77,13 +86,15 @@ See [compute and storage details](docs/REPRODUCING.md#compute-and-storage) for w
 | `onedemo/learning/` | Shared Option-PPO agent, rollouts, schedules, and training runner |
 | `onedemo/replay/` | Shared replay contracts and target-plan utilities |
 | `onedemo/backends/metaworld/` | MetaWorld collection, replay, workers, training, and evaluation |
+| `onedemo/backends/dexmimicgen/` | DexMimicGen single-demo replay, training, evaluation, dataset generation, and BC entry points |
 | `onedemo/analysis/metaworld/` | Result tables and learning curves |
 | `train_configs/metaworld/` | Task phases, anchors, training settings, and seed schedules |
+| `train_configs/dexmimicgen/` | Nine bimanual task programs, fixed demo keys, experiment settings, and BC configs |
 | `scripts/` | Setup and workflow launchers |
 | `requirements/` | Pinned dependencies and MetaWorld source provenance |
 | `tests/` | Configuration, seed schedule, and aggregation checks |
 
-Generated references, runs, videos, and tracking logs are excluded from Git. The compact baseline comparison reports are included.
+Generated MetaWorld references, runs, videos, and tracking logs are excluded from Git. The compact baseline comparison reports and nine DexMimicGen single-demo reference extracts are included.
 
 ## Verify the installation
 

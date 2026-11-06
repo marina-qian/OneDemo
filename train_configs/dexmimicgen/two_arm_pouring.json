@@ -1,0 +1,74 @@
+{
+  "name": "two_arm_pouring",
+  "type": "robosuite",
+  "experiment": {
+    "name": "demo",
+    "source": {
+      "dataset_path": null,
+      "filter_key": null,
+      "n": null,
+      "start": null
+    },
+    "generation": {
+      "path": null,
+      "guarantee": false,
+      "keep_failed": true,
+      "num_trials": 10,
+      "select_src_per_subtask": false,
+      "transform_first_robot_pose": false,
+      "interpolate_from_last_target_pose": true
+    },
+    "task": {
+      "name": "TwoArmPouring",
+      "robot": null,
+      "gripper": null,
+      "env_meta_update_kwargs": {},
+      "interface": "MG_TwoArmPouring",
+      "interface_type": "robosuite"
+    },
+    "max_num_failures": 50,
+    "render_video": true,
+    "num_demo_to_render": 50,
+    "num_fail_demo_to_render": 50,
+    "log_every_n_attempts": 50,
+    "seed": 1
+  },
+  "obs": {
+    "collect_obs": true,
+    "camera_names": [],
+    "camera_height": 84,
+    "camera_width": 84
+  },
+  "task": {
+    "task_spec": {
+      "right_hand": {
+        "acquire_bowl": {
+          "object_ref": "bowl",
+          "subtask_term_signal": "bowl_grasped"
+        },
+        "place_bowl_on_pad": {
+          "object_ref": "pad",
+          "subtask_term_signal": "bowl_on_pad"
+        },
+        "retreat_from_pad": {
+          "object_ref": "pad",
+          "subtask_term_signal": null
+        }
+      },
+      "left_hand": {
+        "acquire_cup": {
+          "object_ref": "cup",
+          "subtask_term_signal": "cup_grasped"
+        },
+        "pour_ball_into_bowl": {
+          "object_ref": "bowl",
+          "subtask_term_signal": "ball_in_bowl"
+        },
+        "retreat_from_bowl": {
+          "object_ref": "bowl",
+          "subtask_term_signal": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+    "name": "two_arm_box_cleanup",
+    "type": "robosuite",
+    "experiment": {
+        "name": "demo",
+        "source": {
+            "dataset_path": null,
+            "filter_key": null,
+            "n": null,
+            "start": null
+        },
+        "generation": {
+            "path": null,
+            "guarantee": false,
+            "keep_failed": true,
+            "num_trials": 10,
+            "select_src_per_subtask": false,
+            "transform_first_robot_pose": false,
+            "interpolate_from_last_target_pose": true
+        },
+        "task": {
+            "name": "TwoArmBoxCleanup",
+            "robot": null,
+            "gripper": null,
+            "env_meta_update_kwargs": {},
+            "interface": "MG_TwoArmBoxCleanup",
+            "interface_type": "robosuite"
+        },
+        "max_num_failures": 50,
+        "render_video": true,
+        "num_demo_to_render": 50,
+        "num_fail_demo_to_render": 50,
+        "log_every_n_attempts": 50,
+        "seed": 1
+    },
+    "obs": {
+        "collect_obs": true,
+        "camera_names": [],
+        "camera_height": 84,
+        "camera_width": 84
+    },
+    "task": {
+        "task_spec": {
+            "right_hand": {
+                "acquire_lid": {
+                    "object_ref": "lid",
+                    "subtask_term_signal": "right_grasp_lid"
+                },
+                "place_lid": {
+                    "object_ref": "box",
+                    "subtask_term_signal": null,
+                    "coordination_group": "place_lid"
+                }
+            },
+            "left_hand": {
+                "acquire_lid": {
+                    "object_ref": "lid",
+                    "subtask_term_signal": "left_grasp_lid"
+                },
+                "place_lid": {
+                    "object_ref": "box",
+                    "subtask_term_signal": null,
+                    "coordination_group": "place_lid"
+                }
+            }
+        }
+    }
+}

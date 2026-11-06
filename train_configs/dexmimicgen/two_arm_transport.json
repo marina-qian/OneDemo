@@ -1,0 +1,84 @@
+{
+  "name": "two_arm_transport",
+  "type": "robosuite",
+  "experiment": {
+    "name": "demo",
+    "source": {
+      "dataset_path": null,
+      "filter_key": null,
+      "n": null,
+      "start": null
+    },
+    "generation": {
+      "path": null,
+      "guarantee": false,
+      "keep_failed": true,
+      "num_trials": 10,
+      "select_src_per_subtask": false,
+      "transform_first_robot_pose": false,
+      "interpolate_from_last_target_pose": true
+    },
+    "task": {
+      "name": "TwoArmTransport",
+      "robot": null,
+      "gripper": null,
+      "env_meta_update_kwargs": {},
+      "interface": "MG_Transport",
+      "interface_type": "robosuite"
+    },
+    "max_num_failures": 50,
+    "render_video": true,
+    "num_demo_to_render": 50,
+    "num_fail_demo_to_render": 50,
+    "log_every_n_attempts": 50,
+    "seed": 1
+  },
+  "obs": {
+    "collect_obs": true,
+    "camera_names": [],
+    "camera_height": 84,
+    "camera_width": 84
+  },
+  "task": {
+    "task_spec": {
+      "right_hand": {
+        "acquire_lid": {
+          "object_ref": "lid",
+          "subtask_term_signal": "open_lid_right"
+        },
+        "acquire_payload": {
+          "object_ref": "payload",
+          "subtask_term_signal": "lift_payload_right"
+        },
+        "transport_payload": {
+          "object_ref": "target_bin",
+          "subtask_term_signal": "transport_payload",
+          "coordination_group": "transport_payload"
+        },
+        "place_payload": {
+          "object_ref": "target_bin",
+          "subtask_term_signal": null
+        }
+      },
+      "left_hand": {
+        "acquire_trash": {
+          "object_ref": "trash",
+          "subtask_term_signal": "grasp_trash_left"
+        },
+        "place_trash": {
+          "object_ref": "trash_bin",
+          "subtask_term_signal": "place_trash_left"
+        },
+        "transport_payload": {
+          "object_ref": "target_bin",
+          "subtask_term_signal": "transport_payload",
+          "coordination_group": "transport_payload"
+        },
+        "place_payload": {
+          "object_ref": "target_bin",
+          "subtask_term_signal": null
+        }
+      }
+    }
+  }
+}

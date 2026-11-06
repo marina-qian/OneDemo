@@ -4,6 +4,9 @@
 !/data/metaworld/baselines/
 /data/metaworld/baselines/*
 !/data/metaworld/baselines/modem_v2_3seeds/
+!/data/dexmimicgen/
+/data/dexmimicgen/*
+!/data/dexmimicgen/references/
 /runs/
 /swanlog/
 /slurm-*.out
@@ -14,3 +17,4 @@ __pycache__/
 /dist/
 /.venv/
 .pytest_cache/
+/third_party/

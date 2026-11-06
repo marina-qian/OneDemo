@@ -1,0 +1,528 @@
+{
+  "format_version": 1,
+  "scope": "Nine Option-PPO checkpoints recorded in the generated dataset provenance; current original task JSON files and nine source BC templates.",
+  "task_json_history_limit": "Checkpoints record task JSON paths, not embedded JSON contents. Byte equality is verified against the original files currently at those paths, not an immutable historical JSON snapshot.",
+  "intentional_release_differences": {
+    "paths_and_run_names": "Portable extracted HDF5/config paths, new output root, and seed-suffixed run names.",
+    "effective_demo_keys": "Assembly demo_381 and threading demo_144 replace the old demo_0 placeholders; these match checkpoint effective demo IDs.",
+    "source_selection": "Removed; each checkpoint used a singleton reference and now uses its explicit demo key.",
+    "tracking": "Off by default; original runs enabled tracking, and assembly configured host-specific tracking workarounds.",
+    "seeds": "Default sweep remains [1, 2, 3]. To reproduce a particular audited run, use recorded_training_seed for that task.",
+    "architecture": "Singleton demo embedding is unchanged: num_demo_ids=1, demo_embedding_dim=16.",
+    "device": "Assembly uses CUDA by user choice; its original checkpoint recorded CPU. All other tasks already used CUDA."
+  },
+  "excluded_checkpoint_args": [
+    "config",
+    "dataset",
+    "output_dir",
+    "run_name",
+    "source_demo_keys",
+    "source_demo_manifest",
+    "swanlab_api_ip",
+    "swanlab_user_agent",
+    "track"
+  ],
+  "expected_common_args": {
+    "demo_embedding_dim": 16,
+    "swanlab_project_name": "DexMimicGen",
+    "swanlab_entity": null,
+    "episodes_per_update": 2048,
+    "commit_steps": 5,
+    "max_phase_bins": 0,
+    "learning_rate": 0.0003,
+    "update_epochs": 4,
+    "num_minibatches": 32,
+    "clip_coef": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "anneal_lr": false,
+    "train_component": "alternating",
+    "alternating_warmup_seg_updates": 4,
+    "alternating_warmup_frozen_warp_rollout_mode": "mean",
+    "alternating_seg_updates": 1,
+    "alternating_seg_updates_final": -1,
+    "alternating_seg_decay_frac": 1.0,
+    "alternating_warp_updates": 2,
+    "frozen_warp_rollout_mode": "mean",
+    "residual_dim": 6,
+    "residual_rot_scale_xyz": null,
+    "phase_residual_scale": null,
+    "residual_frame": "anchor",
+    "fixed_settle_steps": null,
+    "transition_interpolation_mode": "last_target",
+    "transition_pos_step_size": 0.01,
+    "transition_rot_step_size_deg": 5.0,
+    "transition_pos_tolerance": 0.01,
+    "transition_rot_tolerance_deg": 5.0,
+    "transition_max_steps": 50,
+    "residual_logstd_init": -1.6,
+    "residual_ent_coef": 0.0,
+    "residual_explore": false,
+    "residual_explore_scale": 0.5,
+    "train_yaw_distance_band_deg": null,
+    "explore_eps_start": 0.0,
+    "explore_eps_end": 0.0,
+    "explore_anneal_frac": 1.0,
+    "task_reward": false,
+    "warp_task_reward": false,
+    "task_reward_success_weight": 2.0,
+    "checkpoint": null,
+    "interpolate_from_last_target_pose": null,
+    "eval_only": false,
+    "eval_every": 5,
+    "eval_episodes": 1024,
+    "save_model": true,
+    "disable_tensorboard": false,
+    "eval_video_dir": null,
+    "eval_trace_dir": null,
+    "eval_video_episodes": 0,
+    "video_camera": "agentview",
+    "video_height": 512,
+    "video_width": 512,
+    "video_fps": 20,
+    "video_skip": 1,
+    "num_demo_ids": 1,
+    "train_residual_only": false
+  },
+  "tasks": {
+    "assembly": {
+      "checkpoint": "two_arm_three_piece_assembly_single_demo_mujoco_alternating_2048_large_residual/best_ckpt.pt",
+      "checkpoint_sha256": "5e6579284fcc293ccdfbb01c13cb6a5a4c0b95ec33ac13908c1151df4000eef5",
+      "checkpoint_update": 95,
+      "recorded_training_seed": 1,
+      "recorded_demo_key": "demo_0",
+      "effective_demo_key": "demo_381",
+      "task_config": "two_arm_three_piece_assembly.json",
+      "task_json_sha256": "0cbedc3173fdaacea8157b5df36e244f966c63b11d209e0532c00417691f51e4",
+      "task_json_byte_equal_to_original": true,
+      "policy_observation_sha256": "635e9a975a2a9562844c63af8ad1b872cadb7e1955ec2ed157d9a29afb609028",
+      "phase_sequences": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "observation_dim": 187,
+      "expected_args_overrides": {
+        "demo_key": "demo_381",
+        "seed": 1,
+        "device": "cpu",
+        "num_updates": 100,
+        "num_workers": 16,
+        "residual_pos_scale": 0.03,
+        "residual_rot_scale": 0.5236,
+        "num_duration_bins": 46
+      },
+      "bc_template": {
+        "original_file": "bc_rnn_image_ds_two_arm_three_piece_assembly_target_pose_D0_seed_201_nobatch.json",
+        "original_sha256": "b71fd8efa130ad1e5334f1ef28c21bf2dc5bc9d947fdac411cb5b645f44507ec",
+        "release_sha256": "b23e95dd40aa87db1b7944a2dc32af98451e4efe9cae8afd369c43354e09b871",
+        "changed_fields": [
+          "experiment.name",
+          "meta.hp_base_config_file",
+          "train.data",
+          "train.output_dir"
+        ],
+        "training_hyperparameters_equal": true,
+        "scope": "Compared with the source BC template; not a BC checkpoint audit.",
+        "hyperparameters_sha256": "4820ed43b121fb196957efc7ab45add17fd5c1d0e91a1ca3766a04dbab88a38e"
+      },
+      "release_args_overrides": {
+        "device": "cuda"
+      }
+    },
+    "threading": {
+      "checkpoint": "two_arm_threading_mujoco_alternating_2048_large_residual/best_ckpt.pt",
+      "checkpoint_sha256": "4a5af4ae33fdcd4811320e7406417950d3b914b5996c2c5892e93de8c0c6fe14",
+      "checkpoint_update": 55,
+      "recorded_training_seed": 2,
+      "recorded_demo_key": "demo_0",
+      "effective_demo_key": "demo_144",
+      "task_config": "two_arm_threading.json",
+      "task_json_sha256": "5ffe9d3ad9fdf7ebb4d4dba9113b48efe46c23b57f99126f37349a98771b9534",
+      "task_json_byte_equal_to_original": true,
+      "policy_observation_sha256": "0d03b6ce122ea32fdfef9ca23ed9c974a4d43b7e3168305e44d3a60859d3fc46",
+      "phase_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "observation_dim": 163,
+      "expected_args_overrides": {
+        "demo_key": "demo_144",
+        "seed": 2,
+        "device": "cuda",
+        "num_updates": 150,
+        "num_workers": 32,
+        "residual_pos_scale": 0.01,
+        "residual_rot_scale": 0.5236,
+        "num_duration_bins": 40
+      },
+      "bc_template": {
+        "original_file": "bc_rnn_image_ds_two_arm_threading_target_pose_D0_seed_201_nobatch.json",
+        "original_sha256": "dd41bda28941767d5de7481ad46eab4c64c54e5a627c764ac1df53ba08c2253f",
+        "release_sha256": "5b8d680f60f24a7ba5cf59e6073204cb094f79c114a9526bfd2bf31394f22afd",
+        "changed_fields": [
+          "experiment.name",
+          "meta.hp_base_config_file",
+          "train.data",
+          "train.output_dir"
+        ],
+        "training_hyperparameters_equal": true,
+        "scope": "Compared with the source BC template; not a BC checkpoint audit.",
+        "hyperparameters_sha256": "f7945f36fd1060dd132f5e3dde89ff4554d2177c560511f59ccf7f761e5bf772"
+      }
+    },
+    "transport": {
+      "checkpoint": "two_arm_transport_mujoco_alternating_2048_small_rot/best_ckpt.pt",
+      "checkpoint_sha256": "ae10ed737a3c2d69b2c73d6db2518e65ce2bd9df859967430bef0718d606aaa0",
+      "checkpoint_update": 105,
+      "recorded_training_seed": 2,
+      "recorded_demo_key": "demo_732",
+      "effective_demo_key": "demo_732",
+      "task_config": "two_arm_transport.json",
+      "task_json_sha256": "4c2fff6292f4ec0a108937e39694ce7c0dd4639f06f8bb0ca8d3fd3f6f462bfb",
+      "task_json_byte_equal_to_original": true,
+      "policy_observation_sha256": "015ece33bdc52b9fa9f0bf8e3ed98682fe9e1ef457eea9e21dbb6ef212074939",
+      "phase_sequences": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "observation_dim": 259,
+      "expected_args_overrides": {
+        "demo_key": "demo_732",
+        "seed": 2,
+        "device": "cuda",
+        "num_updates": 150,
+        "num_workers": 32,
+        "residual_pos_scale": 0.03,
+        "residual_rot_scale": 0.1745,
+        "num_duration_bins": 72
+      },
+      "bc_template": {
+        "original_file": "bc_rnn_image_ds_two_arm_transport_target_pose_D0_seed_201_nobatch.json",
+        "original_sha256": "af0b845df9e3b88eaeecab0286ed629ebfd6649c82640c5a7dce807dd40a5f0b",
+        "release_sha256": "154f590f89ba67dd6c71f588aa8b3e294fbe13afc60a6e50931401401189c088",
+        "changed_fields": [
+          "experiment.name",
+          "meta.hp_base_config_file",
+          "train.data",
+          "train.output_dir"
+        ],
+        "training_hyperparameters_equal": true,
+        "scope": "Compared with the source BC template; not a BC checkpoint audit.",
+        "hyperparameters_sha256": "3232b298ef1b8002b166b360487884753a901471798f2a7373bd9bc91adae1c0"
+      }
+    },
+    "pouring": {
+      "checkpoint": "two_arm_pouring_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "24fe04ac68e75288f84a5b82e51f9354b015abd51576a3175ac3a3bc03b61d67",
+      "checkpoint_update": 15,
+      "recorded_training_seed": 2,
+      "recorded_demo_key": "demo_724",
+      "effective_demo_key": "demo_724",
+      "task_config": "two_arm_pouring.json",
+      "task_json_sha256": "11875dae2bad9b3c11a1b8783827b53c430be75bb445944d0476cdb59bf92471",
+      "task_json_byte_equal_to_original": true,
+      "policy_observation_sha256": "d6fdd5ed44244fba3ef7673639eba2e93ddfadf115ce3499d7d3abbec15c4657",
+      "phase_sequences": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "observation_dim": 211,
+      "expected_args_overrides": {
+        "demo_key": "demo_724",
+        "seed": 2,
+        "device": "cuda",
+        "num_updates": 100,
+        "num_workers": 32,
+        "residual_pos_scale": 0.03,
+        "residual_rot_scale": 0.2618,
+        "num_duration_bins": 55
+      },
+      "bc_template": {
+        "original_file": "bc_rnn_image_ds_two_arm_pouring_humanoid_D0_seed_201_nobatch.json",
+        "original_sha256": "76b635651be061065b40c7f7b9acd2e37fec83e6e4cd48dee78e14a9667a91e8",
+        "release_sha256": "cd848132c6ef5906278c7ac6291557eb4634cb4204cd8024c6b18f0af97977f2",
+        "changed_fields": [
+          "experiment.name",
+          "meta.hp_base_config_file",
+          "train.data",
+          "train.output_dir"
+        ],
+        "training_hyperparameters_equal": true,
+        "scope": "Compared with the source BC template; not a BC checkpoint audit.",
+        "hyperparameters_sha256": "b69bdebbb3a50253cc827e54fde4240aac11c19b5300ab70dc805554add802e7"
+      }
+    },
+    "coffee": {
+      "checkpoint": "two_arm_coffee_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "7babb31a27d3932f3b9fe234f504cbe0976a9546e155e148b0e7b528d37dab19",
+      "checkpoint_update": 100,
+      "recorded_training_seed": 2,
+      "recorded_demo_key": "demo_770",
+      "effective_demo_key": "demo_770",
+      "task_config": "two_arm_coffee.json",
+      "task_json_sha256": "bcca552d0ff947c00b3be4cb07d62e8b6e43a3a03f214cad9b42824e647022b0",
+      "task_json_byte_equal_to_original": true,
+      "policy_observation_sha256": "b23bb24b520892a94a51b77a3fe5e84712a25ecd299a4d232e625205b540f031",
+      "phase_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "observation_dim": 211,
+      "expected_args_overrides": {
+        "demo_key": "demo_770",
+        "seed": 2,
+        "device": "cuda",
+        "num_updates": 100,
+        "num_workers": 32,
+        "residual_pos_scale": 0.01,
+        "residual_rot_scale": 0.1745,
+        "num_duration_bins": 64
+      },
+      "bc_template": {
+        "original_file": "bc_rnn_image_ds_two_arm_coffee_humanoid_D0_seed_201_nobatch.json",
+        "original_sha256": "0e6dab3f697875c5e2def4fee732bec95e68dc866094e82f17ed1f3eea8f77a0",
+        "release_sha256": "8af7b856bab0eaab0daee939e7adb95d5e518c7b41c4a84217ac604b7ecc6dfe",
+        "changed_fields": [
+          "experiment.name",
+          "meta.hp_base_config_file",
+          "train.data",
+          "train.output_dir"
+        ],
+        "training_hyperparameters_equal": true,
+        "scope": "Compared with the source BC template; not a BC checkpoint audit.",
+        "hyperparameters_sha256": "fabf967d9724a7ea1b7da2e0253f6b274fb5f06d5c21a661e75404b90d679b23"
+      }
+    },
+    "box_cleanup": {
+      "checkpoint": "two_arm_box_cleanup_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "324d2d3a03e61b5bcfaeba94e10b98010c5c8cfc6d5e9880d9ee5af24f44e204",
+      "checkpoint_update": 20,
+      "recorded_training_seed": 2,
+      "recorded_demo_key": "demo_372",
+      "effective_demo_key": "demo_372",
+      "task_config": "two_arm_box_cleanup.json",
+      "task_json_sha256": "fd4e59347d7dcbb447a1f414c2a62f8e1bdccc6e8e0bcc7471692f20952ebe5b",
+      "task_json_byte_equal_to_original": true,
+      "policy_observation_sha256": "95f4144c3ab01a65b697232e84cf3edcc05769126db8a5d75d0a193fb8bdafd6",
+      "phase_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "observation_dim": 163,
+      "expected_args_overrides": {
+        "demo_key": "demo_372",
+        "seed": 2,
+        "device": "cuda",
+        "num_updates": 100,
+        "num_workers": 32,
+        "residual_pos_scale": 0.03,
+        "residual_rot_scale": 0.2618,
+        "num_duration_bins": 48
+      },
+      "bc_template": {
+        "original_file": "bc_rnn_image_ds_two_arm_box_cleanup_target_pose_D0_seed_201_nobatch.json",
+        "original_sha256": "a413ae7239de828ce58e20bd79b95e41ec7bba52e22768bf7e0b6eeaafd24621",
+        "release_sha256": "3f3b1c820f5bda2e3ad6da670c381e68d05279f1469d6505e5ab6f23317cd9ce",
+        "changed_fields": [
+          "experiment.name",
+          "meta.hp_base_config_file",
+          "train.data",
+          "train.output_dir"
+        ],
+        "training_hyperparameters_equal": true,
+        "scope": "Compared with the source BC template; not a BC checkpoint audit.",
+        "hyperparameters_sha256": "b4f8d9c212ca2e581e5add33f05e751d18414b0a03be3d36ee8d24880dd8cae9"
+      }
+    },
+    "drawer_cleanup": {
+      "checkpoint": "two_arm_drawer_cleanup_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "0a061afda0a73be1a56fde9257909bc6b4cdae80c5fb58b50517818fa67bb9a1",
+      "checkpoint_update": 75,
+      "recorded_training_seed": 2,
+      "recorded_demo_key": "demo_518",
+      "effective_demo_key": "demo_518",
+      "task_config": "two_arm_drawer_cleanup.json",
+      "task_json_sha256": "e1c2a1e749df1b8a8cad3adc4daef3a15caa55e8c6c32e196e334cf41d1e843c",
+      "task_json_byte_equal_to_original": true,
+      "policy_observation_sha256": "f8b6623dafb4f65f067fe61959547f4468de949498f3a3a1eae2113f0959d0ae",
+      "phase_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "observation_dim": 187,
+      "expected_args_overrides": {
+        "demo_key": "demo_518",
+        "seed": 2,
+        "device": "cuda",
+        "num_updates": 100,
+        "num_workers": 32,
+        "residual_pos_scale": 0.03,
+        "residual_rot_scale": 0.2618,
+        "num_duration_bins": 57
+      },
+      "bc_template": {
+        "original_file": "bc_rnn_image_ds_two_arm_drawer_cleanup_target_pose_D0_seed_201_nobatch.json",
+        "original_sha256": "9933e3d0dab7fbec2be923e9d0a60b5d8af713c199fc5edc87ccfe66a51da5dd",
+        "release_sha256": "3d49e4ae05dce5ce940b62fbea75359e5a1ba5c04195dc3e856cdaca8e119ca1",
+        "changed_fields": [
+          "experiment.name",
+          "meta.hp_base_config_file",
+          "train.data",
+          "train.output_dir"
+        ],
+        "training_hyperparameters_equal": true,
+        "scope": "Compared with the source BC template; not a BC checkpoint audit.",
+        "hyperparameters_sha256": "c00ab126aa8c87242ee368363e570b02dc35ceb32a8604ef162de71baa7730bc"
+      }
+    },
+    "tray_lift": {
+      "checkpoint": "two_arm_tray_lift_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "a6b07a5692a2f987b85957cd566355e6b827e1b765fb5fb5e11af5b14e787d1c",
+      "checkpoint_update": 80,
+      "recorded_training_seed": 2,
+      "recorded_demo_key": "demo_683",
+      "effective_demo_key": "demo_683",
+      "task_config": "two_arm_lift_tray.json",
+      "task_json_sha256": "f0efb212fa654c511f63c93b2d5cf5dc8109df7eaa1afc258f13da04cec72f39",
+      "task_json_byte_equal_to_original": true,
+      "policy_observation_sha256": "c3130d6b02db50ecd98ab09dd77c7a2469b92a8ede31943d7c58be1af3b2f86c",
+      "phase_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "observation_dim": 163,
+      "expected_args_overrides": {
+        "demo_key": "demo_683",
+        "seed": 2,
+        "device": "cuda",
+        "num_updates": 100,
+        "num_workers": 32,
+        "residual_pos_scale": 0.03,
+        "residual_rot_scale": 0.2618,
+        "num_duration_bins": 93
+      },
+      "bc_template": {
+        "original_file": "bc_rnn_image_ds_two_arm_lift_tray_target_pose_D0_seed_201_nobatch.json",
+        "original_sha256": "c3db3ea927f9f97401f8bb5fdaf5c5449dfd38a31902f36a250611b6c1179544",
+        "release_sha256": "c38a2e7d1c88cf7a32696bde33c6c7a0f735300da3d7045d547eceaea7eb2db1",
+        "changed_fields": [
+          "experiment.name",
+          "meta.hp_base_config_file",
+          "train.data",
+          "train.output_dir"
+        ],
+        "training_hyperparameters_equal": true,
+        "scope": "Compared with the source BC template; not a BC checkpoint audit.",
+        "hyperparameters_sha256": "7ae1b5fd6f1d2b4300328d5bf7dd191c56cbc7d908b404a015531f3d9d36b5ce"
+      }
+    },
+    "can_sort": {
+      "checkpoint": "two_arm_can_sort_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "f9be9dc7bf3905bce451b6891fe6963e9168fc933b7123f2f98f2f627d852dd5",
+      "checkpoint_update": 95,
+      "recorded_training_seed": 2,
+      "recorded_demo_key": "demo_181",
+      "effective_demo_key": "demo_181",
+      "task_config": "two_arm_can_sort.json",
+      "task_json_sha256": "fff672a18fa09ecdfd358c4e3b458bb87bf0be97729aa03ae4e57c312a0fc76f",
+      "task_json_byte_equal_to_original": true,
+      "policy_observation_sha256": "96554d35b85c5038ea76ffcc453e61bb872d1b004d5f3481817664d2a3afdb2e",
+      "phase_sequences": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "observation_dim": 211,
+      "expected_args_overrides": {
+        "demo_key": "demo_181",
+        "seed": 2,
+        "device": "cuda",
+        "num_updates": 100,
+        "num_workers": 32,
+        "residual_pos_scale": 0.03,
+        "residual_rot_scale": 0.2618,
+        "num_duration_bins": 64
+      },
+      "bc_template": {
+        "original_file": "bc_rnn_image_ds_two_arm_can_sort_humanoid_D0_seed_201_nobatch.json",
+        "original_sha256": "b5a2626b007e6d3e8463c741f7e978013dce1fd87c72414d7ed86d703dc268c3",
+        "release_sha256": "41a46c897039818ab342f32a0e8d4bdce1b07d6a9980e074bbc71ca70fd262c4",
+        "changed_fields": [
+          "experiment.name",
+          "meta.hp_base_config_file",
+          "train.data",
+          "train.output_dir"
+        ],
+        "training_hyperparameters_equal": true,
+        "scope": "Compared with the source BC template; not a BC checkpoint audit.",
+        "hyperparameters_sha256": "26213f135110c5ae12bc2293b9c2c8f104375e8512d3f1816c4ebf646e530060"
+      }
+    }
+  }
+}

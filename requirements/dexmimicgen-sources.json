@@ -1,0 +1,22 @@
+{
+  "demo_aug": {
+    "revision": "b41b0da73c091161a4ea0ab47a60b814ae65f2c2"
+  },
+  "repositories": {
+    "robosuite": {
+      "url": "https://github.com/ARISE-Initiative/robosuite.git",
+      "revision": "a071383d53568ab798eb315c0e95357911be922d",
+      "patch": "robosuite_legacy_dex_hand_mounts.patch"
+    },
+    "robomimic": {
+      "url": "https://github.com/marina-qian/robomimic.git",
+      "revision": "4476f9df7af6494d79906021d2246d3fe775b771",
+      "patch": "robomimic_target_pose_rollout.patch"
+    },
+    "dexmimicgen": {
+      "url": "https://github.com/NVlabs/dexmimicgen.git",
+      "revision": "9e0cc63fd47bb7a4b8df0701167b35d59bec0022",
+      "patch": null
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "tasks": {
+    "assembly": {
+      "config": "two_arm_three_piece_assembly.json",
+      "dataset": "two_arm_three_piece_assembly_with_interface.hdf5",
+      "demo_key": "demo_381",
+      "run_name": "two_arm_three_piece_assembly_single_demo_mujoco_alternating_2048_large_residual",
+      "device": "cuda",
+      "num_workers": 16,
+      "num_updates": 100,
+      "residual_pos_scale": 0.03,
+      "residual_rot_scale": 0.5236
+    },
+    "threading": {
+      "config": "two_arm_threading.json",
+      "dataset": "two_arm_threading_with_interface.hdf5",
+      "demo_key": "demo_144",
+      "run_name": "two_arm_threading_mujoco_alternating_2048_large_residual",
+      "device": "cuda",
+      "num_workers": 32,
+      "num_updates": 150,
+      "residual_pos_scale": 0.01,
+      "residual_rot_scale": 0.5236
+    },
+    "transport": {
+      "config": "two_arm_transport.json",
+      "dataset": "two_arm_transport_with_interface.hdf5",
+      "demo_key": "demo_732",
+      "run_name": "two_arm_transport_mujoco_alternating_2048_small_rot",
+      "device": "cuda",
+      "num_workers": 32,
+      "num_updates": 150,
+      "residual_pos_scale": 0.03,
+      "residual_rot_scale": 0.1745
+    },
+    "pouring": {
+      "config": "two_arm_pouring.json",
+      "dataset": "two_arm_pouring_with_interface.hdf5",
+      "demo_key": "demo_724",
+      "run_name": "two_arm_pouring_mujoco_alternating_2048",
+      "device": "cuda",
+      "num_workers": 32,
+      "num_updates": 100,
+      "residual_pos_scale": 0.03,
+      "residual_rot_scale": 0.2618
+    },
+    "coffee": {
+      "config": "two_arm_coffee.json",
+      "dataset": "two_arm_coffee_with_interface.hdf5",
+      "demo_key": "demo_770",
+      "run_name": "two_arm_coffee_mujoco_alternating_2048",
+      "device": "cuda",
+      "num_workers": 32,
+      "num_updates": 100,
+      "residual_pos_scale": 0.01,
+      "residual_rot_scale": 0.1745
+    },
+    "box_cleanup": {
+      "config": "two_arm_box_cleanup.json",
+      "dataset": "two_arm_box_cleanup_with_interface.hdf5",
+      "demo_key": "demo_372",
+      "run_name": "two_arm_box_cleanup_mujoco_alternating_2048",
+      "device": "cuda",
+      "num_workers": 32,
+      "num_updates": 100,
+      "residual_pos_scale": 0.03,
+      "residual_rot_scale": 0.2618
+    },
+    "drawer_cleanup": {
+      "config": "two_arm_drawer_cleanup.json",
+      "dataset": "two_arm_drawer_cleanup_with_interface.hdf5",
+      "demo_key": "demo_518",
+      "run_name": "two_arm_drawer_cleanup_mujoco_alternating_2048",
+      "device": "cuda",
+      "num_workers": 32,
+      "num_updates": 100,
+      "residual_pos_scale": 0.03,
+      "residual_rot_scale": 0.2618
+    },
+    "tray_lift": {
+      "config": "two_arm_lift_tray.json",
+      "dataset": "two_arm_lift_tray_with_interface.hdf5",
+      "demo_key": "demo_683",
+      "run_name": "two_arm_tray_lift_mujoco_alternating_2048",
+      "device": "cuda",
+      "num_workers": 32,
+      "num_updates": 100,
+      "residual_pos_scale": 0.03,
+      "residual_rot_scale": 0.2618
+    },
+    "can_sort": {
+      "config": "two_arm_can_sort.json",
+      "dataset": "two_arm_can_sort_random_with_interface.hdf5",
+      "demo_key": "demo_181",
+      "run_name": "two_arm_can_sort_mujoco_alternating_2048",
+      "device": "cuda",
+      "num_workers": 32,
+      "num_updates": 100,
+      "residual_pos_scale": 0.03,
+      "residual_rot_scale": 0.2618
+    }
+  }
+}

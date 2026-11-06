@@ -1,0 +1,305 @@
+{
+  "format_version": 1,
+  "description": "One exact source demonstration per DexMimicGen task; no reference selection at runtime.",
+  "upstream": {
+    "dataset": "https://huggingface.co/datasets/MimicGen/dexmimicgen_datasets",
+    "repository": "https://github.com/NVlabs/dexmimicgen",
+    "reference_bundle_license": "CC-BY-NC-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "license_basis": "The nine source trajectories come from the official Hugging Face generated datasets. This reference bundle follows that dataset card's CC-BY-NC-SA-4.0 designation; OneDemo's annotations and single-demo extracts are shared under the same terms.",
+    "repository_license_note": "The DexMimicGen GitHub README says CC-BY-4.0 for datasets, while the official Hugging Face dataset card says CC-BY-NC-SA-4.0. This bundle uses the dataset-specific card's more restrictive designation."
+  },
+  "tasks": {
+    "assembly": {
+      "file": "two_arm_three_piece_assembly_with_interface.hdf5",
+      "demo_key": "demo_381",
+      "original_source_file": "two_arm_three_piece_assembly_with_interface.hdf5",
+      "generated_dataset": "two_arm_three_piece_assembly_target_pose_1000.hdf5",
+      "checkpoint": "two_arm_three_piece_assembly_single_demo_mujoco_alternating_2048_large_residual/best_ckpt.pt",
+      "checkpoint_sha256": "5e6579284fcc293ccdfbb01c13cb6a5a4c0b95ec33ac13908c1151df4000eef5",
+      "training_seed": 1,
+      "checkpoint_update": 95,
+      "task_config": "train_configs/dexmimicgen/two_arm_three_piece_assembly.json",
+      "task_config_sha256": "0cbedc3173fdaacea8157b5df36e244f966c63b11d209e0532c00417691f51e4",
+      "steps": 227,
+      "arm_names": [
+        "right_hand",
+        "left_hand"
+      ],
+      "phase_sequences": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "bytes": 4110205,
+      "sha256": "f11b762e77aa8597c938fde428f5f56db18f616b6c2cef3d58e424e412649d7a",
+      "verification": "Every episode dataset and attribute compared against the source; reference loader passed.",
+      "upstream_generated_file": "two_arm_three_piece_assembly.hdf5"
+    },
+    "threading": {
+      "file": "two_arm_threading_with_interface.hdf5",
+      "demo_key": "demo_144",
+      "original_source_file": "two_arm_threading_with_interface.hdf5",
+      "generated_dataset": "two_arm_threading_target_pose_1000.hdf5",
+      "checkpoint": "two_arm_threading_mujoco_alternating_2048_large_residual/best_ckpt.pt",
+      "checkpoint_sha256": "4a5af4ae33fdcd4811320e7406417950d3b914b5996c2c5892e93de8c0c6fe14",
+      "training_seed": 2,
+      "checkpoint_update": 55,
+      "task_config": "train_configs/dexmimicgen/two_arm_threading.json",
+      "task_config_sha256": "5ffe9d3ad9fdf7ebb4d4dba9113b48efe46c23b57f99126f37349a98771b9534",
+      "steps": 196,
+      "arm_names": [
+        "right_hand",
+        "left_hand"
+      ],
+      "phase_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "bytes": 3387695,
+      "sha256": "d4cc8a117df50d8dc653a2749b8863b9523b018d0a73d30bd9c39f2ac73b61cc",
+      "verification": "Every episode dataset and attribute compared against the source; reference loader passed.",
+      "upstream_generated_file": "two_arm_threading.hdf5"
+    },
+    "transport": {
+      "file": "two_arm_transport_with_interface.hdf5",
+      "demo_key": "demo_732",
+      "original_source_file": "two_arm_transport_with_interface.hdf5",
+      "generated_dataset": "two_arm_transport_target_pose_1000.hdf5",
+      "checkpoint": "two_arm_transport_mujoco_alternating_2048_small_rot/best_ckpt.pt",
+      "checkpoint_sha256": "ae10ed737a3c2d69b2c73d6db2518e65ce2bd9df859967430bef0718d606aaa0",
+      "training_seed": 2,
+      "checkpoint_update": 105,
+      "task_config": "train_configs/dexmimicgen/two_arm_transport.json",
+      "task_config_sha256": "4c2fff6292f4ec0a108937e39694ce7c0dd4639f06f8bb0ca8d3fd3f6f462bfb",
+      "steps": 356,
+      "arm_names": [
+        "right_hand",
+        "left_hand"
+      ],
+      "phase_sequences": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "bytes": 12946088,
+      "sha256": "23416641440b4c2aade4ceb617fa10e0ec8a28cee1c4ab136081fd01ab8b8d69",
+      "verification": "Every episode dataset and attribute compared against the source; reference loader passed.",
+      "upstream_generated_file": "two_arm_transport.hdf5"
+    },
+    "pouring": {
+      "file": "two_arm_pouring_with_interface.hdf5",
+      "demo_key": "demo_724",
+      "original_source_file": "two_arm_pouring_with_interface.hdf5",
+      "generated_dataset": "two_arm_pouring_mujoco_alternating_2048.hdf5",
+      "checkpoint": "two_arm_pouring_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "24fe04ac68e75288f84a5b82e51f9354b015abd51576a3175ac3a3bc03b61d67",
+      "training_seed": 2,
+      "checkpoint_update": 15,
+      "task_config": "train_configs/dexmimicgen/two_arm_pouring.json",
+      "task_config_sha256": "11875dae2bad9b3c11a1b8783827b53c430be75bb445944d0476cdb59bf92471",
+      "steps": 272,
+      "arm_names": [
+        "right_hand",
+        "left_hand"
+      ],
+      "phase_sequences": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "bytes": 4970337,
+      "sha256": "f5fb4062151b6c24e4dd80c866add5cf8722881cfa63894e5de6c3e5c72bb5f2",
+      "verification": "Every episode dataset and attribute compared against the source; reference loader passed.",
+      "upstream_generated_file": "two_arm_pouring.hdf5"
+    },
+    "coffee": {
+      "file": "two_arm_coffee_with_interface.hdf5",
+      "demo_key": "demo_770",
+      "original_source_file": "two_arm_coffee_with_interface.hdf5",
+      "generated_dataset": "two_arm_coffee_mujoco_alternating_2048.hdf5",
+      "checkpoint": "two_arm_coffee_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "7babb31a27d3932f3b9fe234f504cbe0976a9546e155e148b0e7b528d37dab19",
+      "training_seed": 2,
+      "checkpoint_update": 100,
+      "task_config": "train_configs/dexmimicgen/two_arm_coffee.json",
+      "task_config_sha256": "bcca552d0ff947c00b3be4cb07d62e8b6e43a3a03f214cad9b42824e647022b0",
+      "steps": 317,
+      "arm_names": [
+        "right_hand",
+        "left_hand"
+      ],
+      "phase_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "bytes": 5549884,
+      "sha256": "42127bd401c8328bf2265ea78f93c25b5e63a42fbaa8d506a318f708f0ed0f10",
+      "verification": "Every episode dataset and attribute compared against the source; reference loader passed.",
+      "upstream_generated_file": "two_arm_coffee.hdf5"
+    },
+    "box_cleanup": {
+      "file": "two_arm_box_cleanup_with_interface.hdf5",
+      "demo_key": "demo_372",
+      "original_source_file": "two_arm_box_cleanup_with_interface.hdf5",
+      "generated_dataset": "two_arm_box_cleanup_target_pose_1000.hdf5",
+      "checkpoint": "two_arm_box_cleanup_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "324d2d3a03e61b5bcfaeba94e10b98010c5c8cfc6d5e9880d9ee5af24f44e204",
+      "training_seed": 2,
+      "checkpoint_update": 20,
+      "task_config": "train_configs/dexmimicgen/two_arm_box_cleanup.json",
+      "task_config_sha256": "fd4e59347d7dcbb447a1f414c2a62f8e1bdccc6e8e0bcc7471692f20952ebe5b",
+      "steps": 238,
+      "arm_names": [
+        "right_hand",
+        "left_hand"
+      ],
+      "phase_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "bytes": 5395516,
+      "sha256": "0348501924160551d1afd17c6e83d307cc57dbdb71725783251846cd2a599f55",
+      "verification": "Every episode dataset and attribute compared against the source; reference loader passed.",
+      "upstream_generated_file": "two_arm_box_cleanup.hdf5"
+    },
+    "drawer_cleanup": {
+      "file": "two_arm_drawer_cleanup_with_interface.hdf5",
+      "demo_key": "demo_518",
+      "original_source_file": "two_arm_drawer_cleanup_with_interface.hdf5",
+      "generated_dataset": "two_arm_drawer_cleanup_target_pose_1000.hdf5",
+      "checkpoint": "two_arm_drawer_cleanup_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "0a061afda0a73be1a56fde9257909bc6b4cdae80c5fb58b50517818fa67bb9a1",
+      "training_seed": 2,
+      "checkpoint_update": 75,
+      "task_config": "train_configs/dexmimicgen/two_arm_drawer_cleanup.json",
+      "task_config_sha256": "e1c2a1e749df1b8a8cad3adc4daef3a15caa55e8c6c32e196e334cf41d1e843c",
+      "steps": 281,
+      "arm_names": [
+        "right_hand",
+        "left_hand"
+      ],
+      "phase_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "bytes": 4915371,
+      "sha256": "cbbbf15ae9511aa33992f33b240853a9a2ed78ea9d66883746039415f5586fda",
+      "verification": "Every episode dataset and attribute compared against the source; reference loader passed.",
+      "upstream_generated_file": "two_arm_drawer_cleanup.hdf5"
+    },
+    "tray_lift": {
+      "file": "two_arm_lift_tray_with_interface.hdf5",
+      "demo_key": "demo_683",
+      "original_source_file": "two_arm_lift_tray_with_interface.hdf5",
+      "generated_dataset": "two_arm_lift_tray_target_pose_1000.hdf5",
+      "checkpoint": "two_arm_tray_lift_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "a6b07a5692a2f987b85957cd566355e6b827e1b765fb5fb5e11af5b14e787d1c",
+      "training_seed": 2,
+      "checkpoint_update": 80,
+      "task_config": "train_configs/dexmimicgen/two_arm_lift_tray.json",
+      "task_config_sha256": "f0efb212fa654c511f63c93b2d5cf5dc8109df7eaa1afc258f13da04cec72f39",
+      "steps": 463,
+      "arm_names": [
+        "right_hand",
+        "left_hand"
+      ],
+      "phase_sequences": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "bytes": 8532646,
+      "sha256": "b7a79e900fed81a456a8a82ed71a711a54ca43720ab473c2db4bab905fdc2881",
+      "verification": "Every episode dataset and attribute compared against the source; reference loader passed.",
+      "upstream_generated_file": "two_arm_lift_tray.hdf5"
+    },
+    "can_sort": {
+      "file": "two_arm_can_sort_random_with_interface.hdf5",
+      "demo_key": "demo_181",
+      "original_source_file": "two_arm_can_sort_random_with_interface.hdf5",
+      "generated_dataset": "two_arm_can_sort_random_target_pose_1000.hdf5",
+      "checkpoint": "two_arm_can_sort_mujoco_alternating_2048/best_ckpt.pt",
+      "checkpoint_sha256": "f9be9dc7bf3905bce451b6891fe6963e9168fc933b7123f2f98f2f627d852dd5",
+      "training_seed": 2,
+      "checkpoint_update": 95,
+      "task_config": "train_configs/dexmimicgen/two_arm_can_sort.json",
+      "task_config_sha256": "fff672a18fa09ecdfd358c4e3b458bb87bf0be97729aa03ae4e57c312a0fc76f",
+      "steps": 316,
+      "arm_names": [
+        "right_hand",
+        "left_hand"
+      ],
+      "phase_sequences": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "bytes": 4743146,
+      "sha256": "1497523ba0ec9835f7bd9e5b4fa9c05ba7604709c0be81057b11cad462527aad",
+      "verification": "Every episode dataset and attribute compared against the source; reference loader passed.",
+      "upstream_generated_file": "two_arm_can_sort_random.hdf5"
+    }
+  }
+}
